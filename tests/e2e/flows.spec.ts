@@ -49,7 +49,11 @@ test.describe('core note flows', () => {
 
   test('searches titles and text with highlighted matches', async ({ page }) => {
     await startNotebook(page);
-    await writeNote(page, 'Groceries', 'Oat milk, 50% dark chocolate');
+    await writeNote(
+      page,
+      'Groceries',
+      `${'Bread, eggs, butter, apples, rice, '.repeat(4)}oat milk, 50% dark chocolate`,
+    );
     await page.goto('/notes');
     const search = page.getByRole('searchbox', { name: 'Search notes' });
     await search.fill('chocolate');
