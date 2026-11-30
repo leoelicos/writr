@@ -76,6 +76,7 @@ describe('notebooks and notes', () => {
     const { notebook } = await createNotebook(db);
     const a = await createNote(db, notebook.id, { title: 'A', body: '' });
     const b = await createNote(db, notebook.id, { title: 'B', body: '' });
+    await new Promise((r) => setTimeout(r, 5));
     await updateNote(db, notebook.id, a.id, { title: 'A edited', body: 'new' });
     const titles = (await listNotes(db, notebook.id)).map((n) => n.title);
     expect(titles[0]).toBe(welcomeNotes[0]?.title);
