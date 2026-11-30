@@ -36,7 +36,13 @@ export async function listNotes(
       title: notes.title,
       pinned: notes.pinned,
       updatedAt: notes.updatedAt,
-      excerpt: sql<string>`left(${notes.body}, 240)`,
+      // When searching, start the preview just before the first body match so
+      // the highlighted word is visible in the list.
+      excerpt: query
+        ? sql<string>`case when position(lower(${query}) in lower(${notes.body})) > 50
+            then '…' || substr(${notes.body}, position(lower(${query}) in lower(${notes.body})) - 30, 240)
+            else left(${notes.body}, 240) end`
+        : sql<string>`left(${notes.body}, 240)`,
     })
     .from(notes)
     .where(

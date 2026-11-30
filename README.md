@@ -2,7 +2,7 @@
 
 **A calm, fast notepad for work and study.** No account, saves as you type, finds anything in a second, and opens on any device with a private sync code.
 
-**Live:** see the repo homepage link · **Stack:** React Router 8 (framework mode, SSR) · React 19 · strict TypeScript · Postgres (Neon) via Drizzle · Vercel
+**Live:** https://writr-xi.vercel.app · **Stack:** React Router 8 (framework mode, SSR) · React 19 · strict TypeScript · Postgres (Neon) via Drizzle · Vercel
 
 Writr started in 2022 as an Express + `db.json` note taker built to learn Express middleware (`express.json`, `express.static`, a hand-rolled request logger). This is the 2026 rebuild: same purpose (write a memo, save it, find it again) with a real database, private notebooks and an interface that works for everyone.
 

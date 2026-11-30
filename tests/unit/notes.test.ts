@@ -99,6 +99,17 @@ describe('notebooks and notes', () => {
     expect(await listNotes(db, notebook.id, 'zzz')).toEqual([]);
   });
 
+  it('previews search matches deep in a note body', async () => {
+    const { notebook } = await createNotebook(db);
+    const body = `${'Filler sentence about nothing much. '.repeat(10)}Remember the cyanide question.`;
+    await createNote(db, notebook.id, { title: 'Biology', body });
+    const [hit] = await listNotes(db, notebook.id, 'CYANIDE');
+    expect(hit?.excerpt.startsWith('…')).toBe(true);
+    expect(hit?.excerpt.slice(0, 60)).toContain('cyanide');
+    const [plain] = await listNotes(db, notebook.id, 'biology');
+    expect(plain?.excerpt.startsWith('Filler')).toBe(true);
+  });
+
   it('keeps notebooks private from each other', async () => {
     const mine = await createNotebook(db);
     const theirs = await createNotebook(db);
