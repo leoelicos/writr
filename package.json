@@ -1,24 +1,61 @@
 {
   "name": "writr",
-  "version": "1.0.0",
-  "description": "Note taker using Express and Heroku",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js"
-  },
+  "version": "2.0.0",
+  "private": true,
+  "description": "Writr: a calm, fast notepad for work and study. Private notebooks without accounts, autosave, search, pins, and sync across devices. React Router + Postgres, accessible by default.",
+  "license": "MIT",
+  "author": "Leo Wong <leoelicos@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/leoelicos/writr.git"
   },
-  "author": "Leo Wong",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/leoelicos/writr/issues"
+  "type": "module",
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "start": "react-router-serve ./build/server/index.js",
+    "typecheck": "react-router typegen && tsc",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm test"
   },
-  "homepage": "https://github.com/leoelicos/writr#readme",
-  "main": "server.js",
   "dependencies": {
-    "express": "^4.17.1",
-    "uuid": "^8.3.2"
+    "@electric-sql/pglite": "^0.6.1",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/literata": "^5.3.0",
+    "@react-router/node": "^8.5.3",
+    "@react-router/serve": "^8.5.3",
+    "drizzle-orm": "^0.45.4",
+    "isbot": "^5.2.4",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@react-router/dev": "^8.5.3",
+    "@types/node": "^24.19.4",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "drizzle-kit": "^0.31.11",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.96.0",
+    "tsx": "^4.23.15",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "24.x"
   }
 }

@@ -1,0 +1,10 @@
+{
+  "name": "Writr",
+  "short_name": "Writr",
+  "description": "A calm, fast notepad for work and study.",
+  "start_url": "/notes",
+  "display": "standalone",
+  "background_color": "#f8f6f1",
+  "theme_color": "#2a45c0",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

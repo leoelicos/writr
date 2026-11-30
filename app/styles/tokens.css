@@ -1,0 +1,72 @@
+/* ==========================================================================
+   Writr · design tokens
+   Warm paper and fountain-pen blue by day; midnight ink by night.
+   Every text/background pair the UI uses is asserted in
+   tests/unit/contrast.test.ts in BOTH schemes. Keep the format
+   `--name: light-dark(#light, #dark);` so that test can parse it.
+   ========================================================================== */
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    --paper: light-dark(#f8f6f1, #111318);
+    --surface: light-dark(#ffffff, #181b22);
+    --surface-2: light-dark(#f0ece3, #20242d);
+    --ink: light-dark(#1b1d22, #eceef3);
+    --muted: light-dark(#4f5561, #a9b0bf);
+    --line: light-dark(#e2ddd2, #2b303b);
+    --line-strong: light-dark(#857f72, #6f7689);
+
+    --brand: light-dark(#2a45c0, #93a8ff);
+    --brand-ink: light-dark(#ffffff, #0c1230);
+    --brand-soft: light-dark(#e4e9fb, #1d2547);
+
+    --danger: light-dark(#b42318, #ff8f85);
+    --danger-ink: light-dark(#ffffff, #2a0805);
+    --danger-soft: light-dark(#fbe4e1, #3a1714);
+    --success: light-dark(#17703f, #6fd39b);
+    --warning-soft: light-dark(#fff3cf, #3b3005);
+    --highlight: light-dark(#ffe58a, #5a4700);
+    --focus: light-dark(#b4460b, #ffcf4a);
+
+    --font-serif: 'Literata Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    --font-sans:
+      'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, Consolas, monospace;
+
+    --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+    --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+    --step-1: clamp(1.15rem, 1.08rem + 0.4vw, 1.35rem);
+    --step-2: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+    --step-3: clamp(1.8rem, 1.4rem + 2vw, 2.8rem);
+    --step-4: clamp(2.3rem, 1.6rem + 3.6vw, 4.6rem);
+
+    --space-2xs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-s: 0.75rem;
+    --space-m: 1rem;
+    --space-l: 1.5rem;
+    --space-xl: 2.5rem;
+    --space-2xl: 4rem;
+    --gutter: clamp(1rem, 4vw, 2.5rem);
+    --maxw: 74rem;
+
+    --radius-s: 8px;
+    --radius-m: 12px;
+    --radius-l: 20px;
+    --header-h: 3.75rem;
+
+    --shadow-1: 0 1px 2px color-mix(in oklab, var(--ink) 8%, transparent);
+    --shadow-2:
+      0 1px 2px color-mix(in oklab, var(--ink) 10%, transparent),
+      0 18px 40px -18px color-mix(in oklab, var(--ink) 35%, transparent);
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+}
