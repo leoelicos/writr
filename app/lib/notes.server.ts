@@ -97,7 +97,8 @@ export async function updateNote(
 ): Promise<Note | null> {
   const [row] = await db
     .update(notes)
-    .set({ ...input, updatedAt: new Date() })
+    // Database clock, same as the insert default, so ordering never mixes two clocks.
+    .set({ ...input, updatedAt: sql`now()` })
     .where(and(live(notebookId), eq(notes.id, id)))
     .returning();
   return row ?? null;
